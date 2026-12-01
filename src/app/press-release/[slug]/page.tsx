@@ -29,6 +29,8 @@ export async function generateStaticParams(): Promise<Params[]> {
 interface NewsArticle {
   title: string;
   description: string;
+  seoTitle: string;
+  seoDescription: string;
   image: string | null;
   bodyHtml: string;
   date: string;
@@ -50,6 +52,8 @@ async function getArticle(slug: string): Promise<NewsArticle> {
       return {
         title: post.title,
         description: clean.slice(0, 160),
+        seoTitle: post.seoTitle,
+        seoDescription: post.seoDescription,
         image: post.featuredImage,
         bodyHtml: post.content || '',
         date: post.date,
@@ -71,6 +75,8 @@ async function getArticle(slug: string): Promise<NewsArticle> {
   return {
     title: item.title,
     description: clean.slice(0, 160),
+    seoTitle: '',
+    seoDescription: '',
     image: item.image,
     bodyHtml: item.info ?? '',
     date: item.date,
@@ -90,8 +96,8 @@ export async function generateMetadata({
   try {
     const article = await getArticle(slug);
     return {
-      title: `${article.title} | Kothari Group`,
-      description: article.description,
+      title: article.seoTitle || `${article.title} | Kothari Group`,
+      description: article.seoDescription || article.description,
       alternates: { canonical: abs(`/press-release/${slug}`) },
     };
   } catch {
@@ -108,8 +114,8 @@ async function Article({ slug }: { slug: string }) {
         data={articleGraph({
           path: `/press-release/${slug}`,
           pageName: article.title,
-          title: `${article.title} | Kothari Group`,
-          description: article.description,
+          title: article.seoTitle || `${article.title} | Kothari Group`,
+          description: article.seoDescription || article.description,
           imageUrl: article.image || abs('/heronew.jpg'),
           datePublished: article.date,
           articleType: 'NewsArticle',

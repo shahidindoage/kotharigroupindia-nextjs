@@ -41,8 +41,9 @@ export async function successStoryDetailMetadata(
   const post = await fetchWpBlogPostBySlug(slug).catch(() => null);
   if (!post) return { title: 'Success Story | Kothari Group' };
   return {
-    title: `${post.title} | Kothari Group`,
-    description: post.excerpt.slice(0, 160),
+    title: post.seoTitle || `${post.title} | Kothari Group`,
+    description:
+      post.seoDescription || post.excerpt.slice(0, 160) || post.title,
     alternates: { canonical: abs(`${basePath}/${slug}`) },
   };
 }
@@ -63,8 +64,9 @@ async function Article({ slug, backPath }: { slug: string; backPath: string }) {
         data={articleGraph({
           path: `${backPath}/${post.slug}`,
           pageName: post.title,
-          title: `${post.title} | Kothari Group`,
-          description: post.excerpt.slice(0, 160),
+          title: post.seoTitle || `${post.title} | Kothari Group`,
+          description:
+            post.seoDescription || post.excerpt.slice(0, 160) || post.title,
           imageUrl: post.featuredImage || abs('/heronew.jpg'),
           datePublished: post.date,
           articleType: 'Article',

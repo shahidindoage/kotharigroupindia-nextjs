@@ -1,5 +1,6 @@
 // src/lib/wp-posts.ts
 import { cache } from 'react';
+import { decodeEntities } from './wp-seo';
 
 const WP_API = process.env.NEXT_PUBLIC_WP_API_URL || 'https://admin.kotharigroupindia.com/wp-json';
 
@@ -25,6 +26,8 @@ export interface WpBlogPost {
   authorLinkedin: string;
   authorX: string;
   isExpertVoice: boolean;
+  seoTitle: string;
+  seoDescription: string;
 }
 
 export interface WpBlogList {
@@ -171,6 +174,9 @@ function mapPost(raw: any, mediaById?: Map<number, string>): WpBlogPost {
           ? mediaById?.get(authorImageIdOf(rawAuthorImage) as number) ?? null
           : null;
   const content = raw.content?.rendered ?? '';
+  const y = raw.yoast_head_json;
+  const seoTitle = y?.title ? decodeEntities(String(y.title)).trim() : '';
+  const seoDescription = y?.description ? decodeEntities(String(y.description)).trim() : '';
   return {
     id: raw.id,
     slug: raw.slug,
@@ -192,6 +198,8 @@ function mapPost(raw: any, mediaById?: Map<number, string>): WpBlogPost {
     authorLinkedin: acfText('author_linkedin'),
     authorX: acfText('author_x'),
     isExpertVoice,
+    seoTitle,
+    seoDescription,
   };
 }
 

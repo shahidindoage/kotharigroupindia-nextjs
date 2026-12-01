@@ -26,9 +26,12 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   const { slug } = await params;
   const post = await fetchWpBlogPostBySlug(slug).catch(() => null);
   if (!post) return { title: 'Article | Kothari Group' };
+  const title = post.seoTitle || `${post.title} | Kothari Group`;
+  const description =
+    post.seoDescription || post.excerpt.slice(0, 160) || post.title;
   return {
-    title: `${post.title} | Kothari Group`,
-    description: post.excerpt.slice(0, 160),
+    title,
+    description,
     alternates: { canonical: abs(`/blogs/${slug}`) },
   };
 }
@@ -36,6 +39,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
 // Isolate the WP fetch so it cancels cleanly and gets a richer Suspense boundary.
 async function Article({ slug }: { slug: string }) {
   const post = await getPost(slug);
+  const seoTitle = post.seoTitle || `${post.title} | Kothari Group`;
+  const seoDescription = post.seoDescription || post.excerpt.slice(0, 160) || post.title;
 
   return (
     <>
@@ -43,8 +48,8 @@ async function Article({ slug }: { slug: string }) {
         data={articleGraph({
           path: `/blogs/${post.slug}`,
           pageName: post.title,
-          title: `${post.title} | Kothari Group`,
-          description: post.excerpt.slice(0, 160),
+          title: seoTitle,
+          description: seoDescription,
           imageUrl: post.featuredImage || abs('/heronew.jpg'),
           datePublished: post.date,
           articleType: 'BlogPosting',

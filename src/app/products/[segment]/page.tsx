@@ -22,18 +22,28 @@ interface PageProps {
 // Hero banner per segment slug; any segment not listed falls back to the
 // default hero image.
 const SEGMENT_HERO_IMAGES: Record<string, string> = {
-  'agriculture-pipes-and-fittings':
-    'https://admin.kotharigroupindia.com/wp-content/uploads/2026/11/Agriculture-Pipes-Fittings.webp',
-  'borewell-solution':
-    'https://admin.kotharigroupindia.com/wp-content/uploads/2026/11/Borewell-Solution.webp',
-  'cable-protection':
-    'https://admin.kotharigroupindia.com/wp-content/uploads/2026/11/Cable-Protection.webp',
-  'flexible-hose-pipes':
-    'https://admin.kotharigroupindia.com/wp-content/uploads/2026/11/Flexible-Hose-Pipes.webp',
+  'drip-irrigation-system':
+    'https://admin.kotharigroupindia.com/wp-content/uploads/2026/12/Drip-Irrigation-System.png',
+  'sprinkler-irrigation-system':
+    'https://admin.kotharigroupindia.com/wp-content/uploads/2026/12/Sprinkler-Irrigation-system.png',
+  'micro-and-mini-sprinklers':
+    'https://admin.kotharigroupindia.com/wp-content/uploads/2026/12/Micro-Mini-Sprinklers.png',
+  'filters-and-injectors':
+    'https://admin.kotharigroupindia.com/wp-content/uploads/2026/12/Filters-Injectors.png',
+  'automation-system':
+    'https://admin.kotharigroupindia.com/wp-content/uploads/2026/12/Automation-System.png',
   'plumbing-pipes-and-fittings':
-    'https://admin.kotharigroupindia.com/wp-content/uploads/2026/11/Plumbing-Pipes-Fittings.webp',
+    'https://admin.kotharigroupindia.com/wp-content/uploads/2026/12/Plumbing-Pipes-Fittings.png',
   'sewerage-drainage-pipes-and-fittings':
-    'https://admin.kotharigroupindia.com/wp-content/uploads/2026/11/Sewerage-Drainage-Pipes-and-Fittings.webp',
+    'https://admin.kotharigroupindia.com/wp-content/uploads/2026/12/Sewerage-Drainage-Pipes-and-Fittings.png',
+  'agriculture-pipes-and-fittings':
+    'https://admin.kotharigroupindia.com/wp-content/uploads/2026/12/Agriculture-Pipes-Fittings.png',
+  'borewell-solution':
+    'https://admin.kotharigroupindia.com/wp-content/uploads/2026/12/Borewell-Solution.png',
+  'flexible-hose-pipes':
+    'https://admin.kotharigroupindia.com/wp-content/uploads/2026/12/Flexible-Hose-Pipes.png',
+  'cable-protection':
+    'https://admin.kotharigroupindia.com/wp-content/uploads/2026/12/Cable-Protection.png',
 };
 
 const DEFAULT_HERO_IMAGE = '/heronew.jpg';
