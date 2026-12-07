@@ -627,22 +627,16 @@ const handleSolutionBack = () => {
         }
         throw new Error(data?.error || 'Could not send your enquiry.');
       }
-      setFormSubmitted(true);
-      setTimeout(() => {
-        setIsModalOpen(false);
-        setFormSubmitted(false);
-        setFormError('');
-        otp.resetOtp();
-        setFormData({
-          fullName: '',
-          email: '',
-          phone: '',
-          division: defaultDivisionInterest,
-          iam: 'Farmer',
-          requirement: 'Product Enquiry',
-          otherRequirement: '',
-        });
-      }, 2500);
+      setIsModalOpen(false);
+      setFormError('');
+      otp.resetOtp();
+      // Redirect to the division-specific thank-you page based on Division Interest.
+      const isPipe = /pipe/i.test(formData.division);
+      router.push(
+        isPipe
+          ? '/pipe-division/get-in-touch/thank-you'
+          : '/irrigation-division/get-in-touch/thank-you'
+      );
     } catch (err) {
       setFormError(err instanceof Error ? err.message : 'Could not send your enquiry.');
     } finally {

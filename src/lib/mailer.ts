@@ -44,6 +44,9 @@ export async function verifyRecaptchaToken(
 ): Promise<string | null> {
   const secret = process.env.RECAPTCHA_SECRET_KEY || '';
   if (!secret) return null;
+  // Skip enforcement in local development so forms can be tested without a
+  // domain-registered reCAPTCHA key. Production builds still verify.
+  if (process.env.NODE_ENV !== 'production') return null;
   if (!token || typeof token !== 'string') {
     return 'Spam check failed. Please reload and try again.';
   }

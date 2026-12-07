@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useRouter } from 'next/navigation';
 import Script from 'next/script';
 import { X, Send, ArrowRight, Phone, Mail, MapPin } from 'lucide-react';
 import {
@@ -47,6 +48,7 @@ export const DealerApplyButton: React.FC<DealerApplyButtonProps & { emails: Divi
 // Exported so other surfaces (e.g. the first "How it works" step) can open the
 // same application dialog without duplicating the form.
 export const DealerApplyModal: React.FC<DealerApplyModalProps> = ({ open, onClose, emails }) => {
+  const router = useRouter();
   const [form, setForm] = useState({
     proprietorName: '',
     mobile: '',
@@ -133,12 +135,15 @@ export const DealerApplyModal: React.FC<DealerApplyModalProps> = ({ open, onClos
       if (!res.ok || !data?.ok) {
         throw new Error(data?.error || 'Could not send your application.');
       }
+      const isPipe = form.divisionInterest.trim().toLowerCase().startsWith('pipe');
       setSubmitted(true);
-      setTimeout(() => {
-        setSubmitted(false);
-        resetForm();
-        handleClose();
-      }, 3000);
+      resetForm();
+      handleClose();
+      router.push(
+        isPipe
+          ? '/pipe-division/become-dealer/thank-you'
+          : '/irrigation-division/become-dealer/thank-you'
+      );
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not send your application.');
     } finally {

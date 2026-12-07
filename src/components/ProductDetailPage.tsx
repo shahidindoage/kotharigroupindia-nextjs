@@ -367,76 +367,76 @@ export const ProductDetailPage: React.FC<{
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
           <div className="py-8 sm:py-10 min-h-[320px]">
             
-            {heroTab === 'FEATURES' && (
-              isEmptyHtml(wp?.featuresHtml) ? (
+            <div hidden={heroTab !== 'FEATURES'}>
+              {isEmptyHtml(wp?.featuresHtml) ? (
                 <EmptyTabPlaceholder label="Features" />
               ) : (
                 <div className="py-2">
                   <h3 className="text-white text-2xl sm:text-4xl font-serif font-light uppercase tracking-wide text-center mb-8">Key Features</h3>
                   <div className="wp-tab-list" dangerouslySetInnerHTML={{ __html: wp?.featuresHtml || '' }} />
                 </div>
-              )
-            )}
+              )}
+            </div>
 
-            {heroTab === 'SPECIFICATIONS' && (
-              isEmptyHtml(wp?.specificationsHtml) ? (
+            <div hidden={heroTab !== 'SPECIFICATIONS'}>
+              {isEmptyHtml(wp?.specificationsHtml) ? (
                 <EmptyTabPlaceholder label="Specifications" />
               ) : (
                 <div className="py-2">
                   <h3 className="text-white text-2xl sm:text-4xl font-serif font-light uppercase tracking-wide text-center mb-8">Specifications</h3>
                   <div className="wp-tab-list" dangerouslySetInnerHTML={{ __html: wp?.specificationsHtml || '' }} />
                 </div>
-              )
-            )}
+              )}
+            </div>
 
-            {heroTab === 'STANDARDS' && (
-              isEmptyHtml(wp?.standardsHtml) ? (
+            <div hidden={heroTab !== 'STANDARDS'}>
+              {isEmptyHtml(wp?.standardsHtml) ? (
                 <EmptyTabPlaceholder label="Standards" />
               ) : (
                 <div className="py-2">
                   <h3 className="text-white text-2xl sm:text-4xl font-serif font-light uppercase tracking-wide text-center mb-8">Standards</h3>
                   <div className="wp-tab-table bg-white overflow-hidden shadow-lg" dangerouslySetInnerHTML={{ __html: wp?.standardsHtml || '' }} />
                 </div>
-              )
-            )}
+              )}
+            </div>
 
-             {heroTab === 'APPLICATIONS' && (
-              isEmptyHtml(wp?.applicationsHtml) ? (
+            <div hidden={heroTab !== 'APPLICATIONS'}>
+              {isEmptyHtml(wp?.applicationsHtml) ? (
                 <EmptyTabPlaceholder label="Applications" />
               ) : (
                 <div className="py-2">
                   <h3 className="text-white text-2xl sm:text-4xl font-serif font-light uppercase tracking-wide text-center mb-8">Applications</h3>
                   <div className="wp-tab-list" dangerouslySetInnerHTML={{ __html: wp?.applicationsHtml || '' }} />
                 </div>
-              )
-            )}
+              )}
+            </div>
 
-            {heroTab === 'DIMENSIONS' && (
-              isEmptyHtml(wp?.dimensionsHtml) ? (
+            <div hidden={heroTab !== 'DIMENSIONS'}>
+              {isEmptyHtml(wp?.dimensionsHtml) ? (
                 <EmptyTabPlaceholder label="Dimensions" />
               ) : (
                 <div className="py-2">
                   <h3 className="text-white text-2xl sm:text-4xl font-serif font-light uppercase tracking-wide text-center mb-8">Dimensions</h3>
                   <div className="wp-tab-table bg-white overflow-hidden shadow-lg" dangerouslySetInnerHTML={{ __html: wp?.dimensionsHtml || '' }} />
                 </div>
-              )
-            )}
+              )}
+            </div>
 
-            {heroTab === 'FITTINGS' && (
-              isEmptyHtml(wp?.fittingsHtml) ? (
+            <div hidden={heroTab !== 'FITTINGS'}>
+              {isEmptyHtml(wp?.fittingsHtml) ? (
                 <EmptyTabPlaceholder label="Fittings" />
               ) : (
                 <div className="py-2">
                   <h3 className="text-white text-2xl sm:text-4xl font-serif font-light uppercase tracking-wide text-center mb-8">Fittings</h3>
                   <div className="wp-tab-fittings" dangerouslySetInnerHTML={{ __html: wp?.fittingsHtml || '' }} />
                 </div>
-              )
-            )}
+              )}
+            </div>
 
            
 
-            {heroTab === 'INSTALLATION' && (
-              !displayInstallationGuideUrl ? (
+            <div hidden={heroTab !== 'INSTALLATION'}>
+              {!displayInstallationGuideUrl ? (
                 <EmptyTabPlaceholder label="Installation Guide" />
               ) : (
                 <div className="py-2">
@@ -445,6 +445,7 @@ export const ProductDetailPage: React.FC<{
                     <iframe
                       src={displayInstallationGuideUrl}
                       title="Kothari Installation Guide"
+                      loading="lazy"
                       className="absolute inset-0 w-full h-full"
                       frameBorder="0"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -452,11 +453,11 @@ export const ProductDetailPage: React.FC<{
                     />
                   </div>
                 </div>
-              )
-            )}
+              )}
+            </div>
 
-            {heroTab === 'FAQs' && (
-              (!displayFaqs || displayFaqs.length === 0) ? (
+            <div hidden={heroTab !== 'FAQs'}>
+              {(!displayFaqs || displayFaqs.length === 0) ? (
                 <EmptyTabPlaceholder label="FAQs" />
               ) : (
               <div className="py-2">
@@ -470,14 +471,14 @@ export const ProductDetailPage: React.FC<{
                           <span className={`text-sm ${open ? 'font-semibold text-white' : 'font-medium text-white'}`}>{faq.question}</span>
                           {open ? <ChevronUp className="w-4 h-4 text-white shrink-0" /> : <ChevronDown className="w-4 h-4 text-white/80 shrink-0" />}
                         </button>
-                        {open && <div className="px-4 py-3.5 text-sm text-slate-700 leading-relaxed bg-white border-t border-white/30">{faq.answer}</div>}
+                        <div className="px-4 py-3.5 text-sm text-slate-700 leading-relaxed bg-white border-t border-white/30" hidden={!open}>{faq.answer}</div>
                       </div>
                     );
                   })}
                 </div>
               </div>
-              )
-            )}
+              )}
+            </div>
           </div>
         </div>
       </section>

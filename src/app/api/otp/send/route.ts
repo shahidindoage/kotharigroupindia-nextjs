@@ -43,6 +43,14 @@ export async function POST(req: Request) {
   const otp = generateOtp();
   const configured = aisensyConfigured();
 
+  // Local development: always return the OTP in the response (and skip AiSensy)
+  // so the whole flow can be tested without real WhatsApp delivery. Production
+  // builds use AiSensy as normal.
+  if (process.env.NODE_ENV !== 'production') {
+    saveOtp(phone, otp);
+    return NextResponse.json({ ok: true, expiresIn: 300, resendIn: 30, devOtp: otp });
+  }
+
   if (configured) {
     const result = await sendWhatsAppOtp(phone, otp, userName || 'Website User');
     if (!result.ok) {
@@ -51,18 +59,6 @@ export async function POST(req: Request) {
     }
     saveOtp(phone, otp);
     return NextResponse.json({ ok: true, expiresIn: 300, resendIn: 30 });
-  }
-
-  // Not configured — still allow the flow during local development so the UI can be tested.
-  if (process.env.NODE_ENV !== 'production') {
-    saveOtp(phone, otp);
-    return NextResponse.json({
-      ok: true,
-      expiresIn: 300,
-      resendIn: 30,
-      devOtp: otp,
-      warning: 'AiSensy is not configured — dev OTP returned. Add AISENSY_API_KEY and AISENSY_OTP_CAMPAIGN_NAME.',
-    });
   }
 
   console.error('[otp/send] AiSensy not configured in production (AISENSY_API_KEY / AISENSY_OTP_CAMPAIGN_NAME).');

@@ -46,7 +46,7 @@ export function useOtpVerification() {
         setOtpTone('info');
         setOtpMsg(
           data.devOtp
-            ? `Dev mode - AiSensy not configured. Your OTP is ${data.devOtp}`
+            ? `Dev mode - Your OTP is ${data.devOtp}`
             : `OTP sent to ${phone} on WhatsApp. Enter it below.`
         );
         return true;

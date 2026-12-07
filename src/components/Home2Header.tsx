@@ -21,13 +21,14 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   RECAPTCHA_SITE_KEY,
   getRecaptchaToken,
   loadRecaptcha,
 } from '@/lib/recaptcha-client';
 import { useOtpVerification } from '@/lib/use-otp-verification';
+import { OTP_VERIFICATION_ENABLED } from '@/lib/otp-config';
 
 const sections = [
   // { id: 'why-kothari', label: 'About Kothari Group' },
@@ -118,6 +119,7 @@ export const Home2Header: React.FC<{ solid?: boolean }> = ({ solid = false }) =>
   const [isScrolled, setIsScrolled] = useState(false);
 
   const pathname = usePathname();
+  const router = useRouter();
   const visibleSections = sections.filter(
     (item) => item.id !== 'GST' || pathname === '/contact-us'
   );
@@ -234,7 +236,7 @@ export const Home2Header: React.FC<{ solid?: boolean }> = ({ solid = false }) =>
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (formSending) return;
-    if (otp.otpStatus !== 'verified') {
+    if (OTP_VERIFICATION_ENABLED && otp.otpStatus !== 'verified') {
       setFormError('Please verify your phone number with the WhatsApp OTP first.');
       return;
     }
@@ -255,22 +257,16 @@ export const Home2Header: React.FC<{ solid?: boolean }> = ({ solid = false }) =>
         }
         throw new Error(data?.error || 'Could not send your enquiry.');
       }
-      setFormSubmitted(true);
-      setTimeout(() => {
-        setIsModalOpen(false);
-        setFormSubmitted(false);
-        setFormError('');
-        otp.resetOtp();
-        setFormData({
-          fullName: '',
-          email: '',
-          phone: '',
-          division: 'Irrigation Division',
-          iam: 'Farmer',
-          requirement: 'Product Enquiry',
-          otherRequirement: '',
-        });
-      }, 2500);
+      setIsModalOpen(false);
+      setFormError('');
+      otp.resetOtp();
+      // Redirect to the division-specific thank-you page based on Division Interest.
+      const isPipe = /pipe/i.test(formData.division);
+      router.push(
+        isPipe
+          ? '/pipe-division/get-in-touch/thank-you'
+          : '/irrigation-division/get-in-touch/thank-you'
+      );
     } catch (err) {
       setFormError(err instanceof Error ? err.message : 'Could not send your enquiry.');
     } finally {
@@ -725,7 +721,7 @@ className={`hidden lg:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-me
                           }}
                           className="w-full px-3.5 py-2.5 text-sm bg-[#F5F6F8] border border-[#DCEAF5] text-[#111111] placeholder:text-[#5F6B7A]/60 focus:outline-none focus:border-[#1575B3] focus:bg-white transition"
                         />
-                        {otp.otpStatus !== 'verified' && (
+                        {OTP_VERIFICATION_ENABLED && otp.otpStatus !== 'verified' && (
                           <button
                             type="button"
                             onClick={() => otp.sendOtp(formData.phone, formData.fullName || 'Website User')}
@@ -745,7 +741,7 @@ className={`hidden lg:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-me
                     </div>
                   </div>
 
-                  {otp.otpStatus === 'verified' && (
+                  {OTP_VERIFICATION_ENABLED && otp.otpStatus === 'verified' && (
                     <div className="flex flex-wrap items-center justify-between gap-2 border border-[#1E8E3E]/30 bg-[#F4FBF6] px-3.5 py-2.5">
                       <span className="flex items-center gap-2 text-xs font-medium text-[#1E8E3E]">
                         <CheckCircle2 className="w-4 h-4" />
@@ -761,7 +757,7 @@ className={`hidden lg:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-me
                     </div>
                   )}
 
-                  {(otp.otpStatus === 'sent' || otp.otpStatus === 'verifying') && (
+                  {OTP_VERIFICATION_ENABLED && (otp.otpStatus === 'sent' || otp.otpStatus === 'verifying') && (
                     <div className="border border-[#DCEAF5] bg-[#F8FBFE] p-3.5 space-y-2.5">
                       <div className="flex gap-2">
                         <input
@@ -882,13 +878,13 @@ className={`hidden lg:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-me
                   <button
                     id='inquiry-submit-btn'
                     type="submit"
-                    disabled={formSending || otp.otpStatus !== 'verified'}
+                    disabled={formSending || (OTP_VERIFICATION_ENABLED && otp.otpStatus !== 'verified')}
                     className="w-full flex items-center justify-center gap-2 bg-[#1575B3] hover:bg-[#0E588A] disabled:opacity-60 disabled:cursor-not-allowed text-white py-3.5 font-medium text-sm transition-colors shadow-sm mt-2"
                   >
-                    {formSending ? 'Submitting…' : otp.otpStatus !== 'verified' ? 'Verify OTP to Submit' : 'Submit Inquiry'}
+                    {formSending ? 'Submitting…' : OTP_VERIFICATION_ENABLED && otp.otpStatus !== 'verified' ? 'Verify OTP to Submit' : 'Submit Inquiry'}
                     <ArrowRight className="w-4 h-4" />
                   </button>
-                  {otp.otpStatus !== 'verified' && !formError && (
+                  {OTP_VERIFICATION_ENABLED && otp.otpStatus !== 'verified' && !formError && (
                     <p className="text-[11px] text-[#5F6B7A] -mt-2">
                       Verify your WhatsApp number with the OTP to enable submission.
                     </p>
