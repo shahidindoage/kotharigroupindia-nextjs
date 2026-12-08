@@ -322,9 +322,20 @@ async function fetchWpPostsByCategorySlugsImpl(
       )
     );
     const raws = settled.flatMap((r) => (r.status === 'fulfilled' ? r.value : []));
+    // Newest first by publish date, with id as a stable tie-breaker. Sorting the
+    // raw posts (not the mapped ones) keeps the original ISO date available, so
+    // the order automatically reflects WordPress updates on each revalidation.
+    raws.sort((a, b) => {
+      const tb = new Date(b?.date ?? '').getTime();
+      const ta = new Date(a?.date ?? '').getTime();
+      const byDate =
+        (Number.isFinite(tb) ? tb : 0) - (Number.isFinite(ta) ? ta : 0);
+      return byDate !== 0
+        ? byDate
+        : Number(b?.id ?? 0) - Number(a?.id ?? 0);
+    });
     const mediaById = await fetchAuthorImageUrls(raws, opts);
-    const posts = raws.map((raw) => mapPost(raw, mediaById));
-    return posts.sort((a, b) => b.id - a.id);
+    return raws.map((raw) => mapPost(raw, mediaById));
   } catch {
     console.error('[wp-posts] Failed to fetch posts by category slugs:', slugs.join(','));
     return [];

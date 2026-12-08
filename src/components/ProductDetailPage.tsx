@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion'; // <-- Add this line
 import { productsData } from '@/data/products';
 import { ProductItem } from '@/lib/types';
+import { BrochureRequestModal } from '@/components/products/BrochureRequestModal';
 import { getProductHref, findProductBySlugs, getCategorySlug, isPipeCategorySlug } from '@/lib/slug';
 import {
   Download, ShieldCheck, CheckCircle2, ChevronRight,
@@ -72,7 +73,6 @@ export const ProductDetailPage: React.FC<{
   
   const displayPdfUrl = wp?.pdfUrl || '';
   const displayPdfName = wp?.pdfName || 'Technical-Catalogue.pdf';
-  const displayPdfSize = wp?.pdfSize || 0;
   
   const displayFaqs = wp?.faqs || productProp?.faqs || [];
   const displayCertImages = wp?.certificateImages || [];
@@ -615,44 +615,15 @@ export const ProductDetailPage: React.FC<{
         </section>
       )}
 
-      {/* Brochure Modal */}
-      {brochureOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setBrochureOpen(false)} />
-          <div className="relative bg-white border border-slate-200 max-w-md w-full shadow-2xl">
-            <div className="p-6 sm:p-8 space-y-4">
-              <div className="w-10 h-10 bg-[#F5F6F8] border border-slate-200 flex items-center justify-center"><Download className={`w-5 h-5 ${tText}`} /></div>
-              <div>
-                <h3 className="text-lg font-serif text-slate-900">Product Brochure</h3>
-                <p className="text-xs text-slate-600 mt-1">Official Kothari PDF specification sheet for {displayName}.</p>
-              </div>
-              <div className="bg-[#F5F6F8] border border-slate-200 p-3 space-y-1">
-                <span className={`block text-xs font-mono font-semibold ${tText}`}>{displayPdfName}</span>
-                <span className="block text-[11px] text-slate-500">
-                  PDF · {displayPdfSize ? `${(displayPdfSize / 1048576).toFixed(1)} MB` : '—'}
-                </span>
-              </div>
-              <div className="flex gap-3 pt-2">
-                {displayPdfUrl ? (
-                  <a
-                    href={displayPdfUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`flex-1 ${tBg} ${tBgHover} text-white text-xs font-mono tracking-widest uppercase py-3 inline-flex items-center justify-center gap-1.5`}
-                  >
-                    <Download className="w-4 h-4" /> Download PDF
-                  </a>
-                ) : (
-                  <button onClick={() => setBrochureOpen(false)} className={`flex-1 ${tBg} ${tBgHover} text-white text-xs font-mono tracking-widest uppercase py-3 inline-flex items-center justify-center gap-1.5`}>
-                    <Download className="w-4 h-4" /> Not Available
-                  </button>
-                )}
-                <button onClick={() => setBrochureOpen(false)} className="px-6 bg-[#F5F6F8] border border-slate-200 text-xs font-mono tracking-widest uppercase hover:bg-slate-100">Close</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Brochure Request Modal */}
+      <BrochureRequestModal
+        open={brochureOpen}
+        onClose={() => setBrochureOpen(false)}
+        brochureName={displayPdfName}
+        pdfUrl={displayPdfUrl}
+        division={isIrrigation ? 'irrigation' : 'pipe'}
+      />
+
 
       {/* Certificates Modal */}
       {certModalOpen && (
