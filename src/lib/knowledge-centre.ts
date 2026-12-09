@@ -282,7 +282,7 @@ export const pipeKnowledgeItems: KnowledgeItem[] = [
   {
     title: 'Agri & Borewell',
     description:
-      'Extensive field deployment manuals and practical technical guides covering subterranean UPVC agricultural main lines, HDPE coil layout optimization, surge pressure protection strategies, and precise structural torque thresholds engineered for high-depth borewell column pipe systems.',
+      'Extensive field deployment manuals and practical technical guides covering subterranean PVC agricultural main lines, HDPE coil layout optimization, surge pressure protection strategies, and precise structural torque thresholds engineered for high-depth borewell column pipe systems.',
     image: '/knowledge/Agri-&-Borewell.png',
     lang: [
       {

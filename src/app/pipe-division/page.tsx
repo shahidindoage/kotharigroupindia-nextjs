@@ -313,7 +313,7 @@ const items = [
   },
   {
     title: 'Agri & Borewell',
-    description: 'Access practical recommendations for piping and borewell installations including UPVC pipelines, laying HDPE pipes, pressure regulation, and installation of column pipes.',
+    description: 'Access practical recommendations for piping and borewell installations including PVC pipelines, laying HDPE pipes, pressure regulation, and installation of column pipes.',
     image: '/banners/pipe/knowladge-Center_Pipe-Agri-&-borewell.png',
     link: '#agri'
   },
