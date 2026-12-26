@@ -27,11 +27,6 @@ function MarqueeRow({ items, reverse = false }: { items: number[]; reverse?: boo
               loading="lazy"
               className="w-full h-full object-contain object-center p-3 group-hover:scale-105 transition-transform duration-500 ease-out"
             />
-            <div className="absolute bottom-0 left-0 right-0 px-3 py-2 bg-gradient-to-t from-[#061E33]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <span className="text-[10px] font-mono tracking-widest uppercase text-white">
-                CERT-{String(n).padStart(3, '0')}
-              </span>
-            </div>
           </div>
         ))}
       </div>
@@ -39,8 +34,13 @@ function MarqueeRow({ items, reverse = false }: { items: number[]; reverse?: boo
   );
 }
 
+// Certificates to hide from the marquee (by number).
+const HIDDEN_CERTIFICATES = new Set<number>([1]);
+
 export const CertificatesSection: React.FC = () => {
-  const certs = Array.from({ length: CERT_COUNT }, (_, i) => i + 1);
+  const certs = Array.from({ length: CERT_COUNT }, (_, i) => i + 1).filter(
+    (n) => !HIDDEN_CERTIFICATES.has(n)
+  );
   const midpoint = Math.ceil(certs.length / 2);
 
   return (
@@ -56,12 +56,12 @@ export const CertificatesSection: React.FC = () => {
           </div>
           <p className="text-xs sm:text-base text-slate-600 max-w-md font-normal leading-relaxed">
 
-          The more than {CERT_COUNT} certifications show the company's determination to commit to quality pipes, fittings, and irrigation solutions. 
+          The more than 60 certifications show the company's determination to commit to quality pipes, fittings, and irrigation solutions. 
           </p>
         </div>
       </div>
 
-      {/* Two-row marquee — all 64 certificates, opposite directions */}
+      {/* Two-row marquee — all visible certificates, opposite directions */}
       <div className="space-y-3 sm:space-y-4">
         <MarqueeRow items={certs.slice(0, midpoint)} />
         <MarqueeRow items={certs.slice(midpoint)} reverse />
