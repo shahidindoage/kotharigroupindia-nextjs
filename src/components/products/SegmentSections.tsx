@@ -17,14 +17,13 @@ export const SegmentOverview: React.FC<{
         <SectionHeader
           title={`Overview`}
         />
-        <div className="space-y-4">
+        <div className="space-y-4 [&_a]:text-[#1575B3] [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-2 [&_a]:hover:text-[#0E588A]">
           {content.overview.map((para, idx) => (
             <p
               key={idx}
               className="text-sm sm:text-base text-slate-600 font-normal leading-relaxed"
-            >
-              {para}
-            </p>
+              dangerouslySetInnerHTML={{ __html: para }}
+            />
           ))}
         </div>
       </div>

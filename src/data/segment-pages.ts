@@ -233,7 +233,7 @@ export const segmentPageContent: Record<string, SegmentPageContent> = {
     slug: 'drip-irrigation-system',
     overview: [
       `A drip irrigation system delivers water directly to the root zone of each plant through pipes, driplines and drippers, so it uses less water than flood irrigation and gives more even crop growth. Kothari's drip range includes the K-Gol and K-Lin dripline families, from non-pressure-compensated (NPC) options for level fields to pressure-compensated (PC) and anti-siphon variants for slopes and subsurface installation, plus thin-wall driplines for short-duration crops.`,
-      'We also make the other parts a drip system needs: polytubes, drip poly fittings, Turbo and PC drippers, drip winders for fast installation, and gravity drip kits for pump-free setups. Our drip irrigation systems are made to IS 13488 and suit sugarcane, cotton, vegetables, orchards and vineyards. "Advanced Israeli technology". For filtration, see our filters and injectors; to automate watering, see our automation system.',
+      'We also make the other parts a drip system needs: polytubes, drip poly fittings, Turbo and PC drippers, drip winders for fast installation, and gravity drip kits for pump-free setups. Our drip irrigation systems are made to IS 13488 and suit sugarcane, cotton, vegetables, orchards and vineyards. "Advanced Israeli technology". For filtration, see our <a href="/products/filters-and-injectors">filters and injectors</a>; to automate watering, see our <a href="/products/automation-system">automation system</a>.',
     ],
     faqs: [
       {
