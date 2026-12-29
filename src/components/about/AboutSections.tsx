@@ -518,7 +518,7 @@ export const AboutLegacy: React.FC = () => {
             </h2>
           </div>
           <p className="text-xs sm:text-base text-blue-100/80 max-w-md font-normal leading-relaxed">
-         Kothari Group has established a legacy of over 40 years in the domain of pipes and irrigation solutions for sustainable water management. 
+         Kothari Group has established a legacy of over 30 years in the domain of pipes and irrigation solutions for sustainable water management. 
           </p>
         </div>
       </div>

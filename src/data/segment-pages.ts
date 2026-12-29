@@ -232,113 +232,76 @@ export const segmentPageContent: Record<string, SegmentPageContent> = {
   'drip-irrigation-system': {
     slug: 'drip-irrigation-system',
     overview: [
-      'Flood irrigation wastes water and produces uneven crop growth, which is why drip irrigation has become the preferred method for growers who need precision and efficiency. Our drip irrigation range includes the K-Gol and K-Lin dripline families from cost-effective non-pressure-compensated options for level fields to pressure-compensated and anti-siphon variants built for slopes and subsurface installation along with thin wall driplines engineered specifically for short-duration crops.',
-      'Beyond the dripline itself, we manufacture the complete ecosystem a drip system needs: polytubes, drip poly fittings, Turbo and PC drippers, drip winders for fast installation, and gravity drip kits for pump-free setups. Every product is built using advanced Israeli technology and manufactured to IS 13488 standards, delivering the uniform, low-CV water distribution that protects yield across sugarcane, cotton, vegetables, orchards, and vineyards. Whether you’re setting up a new field or upgrading an existing system, our drip irrigation range covers every component your farm needs.',
+      `A drip irrigation system delivers water directly to the root zone of each plant through pipes, driplines and drippers, so it uses less water than flood irrigation and gives more even crop growth. Kothari's drip range includes the K-Gol and K-Lin dripline families, from non-pressure-compensated (NPC) options for level fields to pressure-compensated (PC) and anti-siphon variants for slopes and subsurface installation, plus thin-wall driplines for short-duration crops.`,
+      'We also make the other parts a drip system needs: polytubes, drip poly fittings, Turbo and PC drippers, drip winders for fast installation, and gravity drip kits for pump-free setups. Our drip irrigation systems are made to IS 13488 and suit sugarcane, cotton, vegetables, orchards and vineyards. "Advanced Israeli technology". For filtration, see our filters and injectors; to automate watering, see our automation system.',
     ],
     faqs: [
       {
-        question: 'What is the difference between NPC and PC driplines?',
+        question: 'What is a drip irrigation system and how does it work?',
         answer:
-          'NPC (Non-Pressure Compensated) driplines are cost-effective options for flat, level fields, while PC (Pressure Compensated) driplines maintain uniform flow on slopes and uneven terrain.',
+          'A drip irrigation system delivers water directly to each plants root zone through pipes, driplines, and drippers. Water moves from the source through filters and polytubes into the dripline, where drippers release it slowly and steadily. This uses less water than flood irrigation and keeps crop growth even.',
       },
       {
-        question: 'What is anti-siphon technology in drip irrigation?',
+        question: 'What are the advantages of drip irrigation?',
         answer:
-          'Anti-siphon technology, used in our K-Lin PCAS dripline, prevents soil particles from being drawn into drippers, making it ideal for subsurface drip irrigation.',
+          `Drip irrigation saves water, gives more uniform crop growth and cuts weed growth between rows because only the root zone is watered. It also lets you apply fertiliser through the system (fertigation) and works on sloping and uneven land with pressure-compensated driplines. Kothari's drip range is made to IS 13488.`,
       },
       {
-        question: 'What is a thin wall dripline, and how is it different from a standard dripline?',
+        question: 'What is the cost of a drip irrigation system per acre, and is a subsidy available?',
         answer:
-          'Thin wall driplines use a lighter wall thickness, making them a more economical choice for short-duration crops compared to standard driplines.',
+          `The cost depends on the crop, row spacing, field layout and the components you choose, so it is quoted per project. Kothari's drip products are PMKSY subsidy certified, and subsidy rules vary by state, so check with your dealer or request a quote through the Enquire Now button.`,
       },
-      {
-        question: 'What filtration is required for drip irrigation systems?',
-        answer:
-          'Most of our drip irrigation products require 130-micron filtration to prevent clogging and ensure consistent flow.',
-      },
-      {
-        question: 'Can drip irrigation be used for all crop types?',
-        answer:
-          'Yes, our dripline range covers sugarcane, cotton, vegetables, orchards, and vineyards, with different products suited to different crop and terrain needs.',
-      },
-      {
-        question: 'What is a gravity drip kit?',
-        answer:
-          'A gravity drip kit is a complete, pump-free irrigation system that uses gravity to deliver water, ideal for areas without reliable pump or power access.',
-      },
-      {
-        question: 'How often should drip irrigation fittings be maintained?',
-        answer:
-          'Our drip poly fittings use a barb design for leak-proof connections and require minimal maintenance, though regular filter cleaning is recommended.',
-      },
+      
     ],
   },
   'automation-system': {
     slug: 'automation-system',
     overview: [
-      'Manual irrigation scheduling is time-consuming and prone to inconsistency, which is why more Indian farms are moving toward automated systems that manage water and fertigation with precision. Our automation range includes smart controllers Irribeat, GSI Galcon, and Galpro offering everything from cloud-based, IoT-enabled scheduling for large operations to affordable, battery-powered automation for smaller farms of 10-15 acres.',
-      'Alongside our controllers, we manufacture the automated valves and instruments a complete system depends on: solenoid control valves, pressure reducing and sustaining valves, quick pressure relief valves, filter auto backwash valves, and water meters for accurate volumetric tracking. Our Nutrijet fertigation machine adds IoT-enabled nutrient dosing with real-time EC and pH control, giving growers precision agriculture without the need for constant manual oversight. Together, these systems reduce labour, cut water and fertilizer waste, and improve consistency across every irrigation cycle.',
+      'An automatic irrigation system uses controllers and valves to water crops on a schedule or by volume, without manual switching. Kothari automation range includes the smart controllers Irribeat, GSI Galcon and Galpro, from cloud-based, IoT-enabled scheduling for large operations to affordable, battery-powered automation for smaller farms of 10–15 acres.',
+      'We also make the valves and instruments an automated system needs: solenoid control valves, pressure-reducing and sustaining valves, quick pressure relief valves, filter auto-backwash valves and water meters. The Nutrijet fertigation machine adds IoT-enabled nutrient dosing with real-time EC and pH control. Together, these reduce labour, cut water and fertiliser waste, and make every irrigation cycle more consistent.',
     ],
     faqs: [
       {
-        question: 'What is the difference between the Irribeat, GSI Galcon, and Galpro controllers?',
+        question: 'What is an automatic irrigation system and how does it work?',
         answer:
-          'Irribeat offers expandable, multi-zone control; GSI Galcon is cloud-based with up to 24 stations; Galpro is our most economical option, suited to smaller 10-15 acre farms.',
+          'An automatic irrigation system uses a controller and valves to water crops on a schedule or by volume, without manual switching. The controller sends signals to solenoid valves that open and close each zone. Systems can also dose fertiliser and read water meters for accurate tracking.',
       },
       {
-        question: 'Do automated irrigation controllers require a power connection?',
+        question: 'Is automatic irrigation suitable for small farms?',
         answer:
-          'Some models, like Galpro, run on batteries, while others support both AC and battery-powered (DC) operation depending on the setup.',
+          'Yes. The Galpro controller is our most economical option, designed for smaller farms of 10–15 acres, while the cloud-based Irribeat and GSI Galcon controllers suit larger operations. Automation reduces labour and avoids over- or under-watering.',
       },
       {
-        question: 'What is a solenoid control valve used for?',
+        question: 'Can I automate my existing drip or sprinkler system?',
         answer:
-          'A solenoid control valve enables automatic on/off water control in a controller-based irrigation system.',
+          'In most cases, yes. A controller and solenoid valves can be added to an existing drip or sprinkler layout, and filter auto backwash valves can automate filter cleaning. Contact our team with your layout for advice.',
       },
-      {
-        question: 'Can automation systems manage fertigation as well as irrigation?',
-        answer:
-          'Yes, our Nutrijet fertigation machine and compatible controllers support automated fertigation alongside irrigation scheduling.',
-      },
-      {
-        question: 'What is a water meter used for in automated irrigation?',
-        answer:
-          'A water meter tracks volumetric water usage, supporting automated data collection and integration with remote monitoring systems.',
-      },
+      
     ],
   },
   'sprinkler-irrigation-system': {
     slug: 'sprinkler-irrigration-system',
     overview: [
-      'For larger, open fields where drip irrigation isn’t practical, sprinkler irrigation delivers the uniform overhead coverage that closely spaced field crops need. Our sprinkler range includes the ISI-certified Metal Sprinkler for full-circle impact irrigation, along with HDPE sprinkler pipes (QCPE) featuring quick-coupling connections for fast setup across large fields, and complete sprinkler sets that pair our brass nozzle sprinklers with durable HDPE piping.',
-      'For high-coverage needs, our Raingun delivers wide-area irrigation in a single shift, reducing the number of moves required across large commercial farms. And for landscape and turf applications, our pop-up spray heads, rotors, and swing joints bring the same reliable, uniform coverage to parks, gardens, and public spaces. Built for durability under continuous field use, our sprinkler irrigation systems suit almost every major field crop, from groundnut and wheat to cotton, soybean, tea, and coffee.',
+      `A sprinkler irrigation system sprays water over crops like rainfall, giving uniform coverage across large, open fields where drip irrigation isn't practical. Kothari's sprinkler range includes the ISI-certified Metal Sprinkler for full-circle impact irrigation, HDPE sprinkler pipes (QCPE) with quick-coupling connections for fast setup, and complete HDPE pipe sprinkler sets that pair brass nozzle sprinklers with durable pipe.`,
+      'For wide coverage, the Raingun irrigates large areas in a single shift, reducing the number of moves on big commercial farms. For parks, gardens and turf, our pop-up spray heads, rotors and swing joints give the same uniform coverage. Our sprinkler systems suit almost every major field crop, from groundnut and wheat to cotton, soybean, tea and coffee.',
     ],
     faqs: [
       {
-        question: 'What crops are suitable for sprinkler irrigation?',
+        question: 'What is a sprinkler irrigation system and how does it work?',
         answer:
-          'Our Metal Sprinkler system suits almost all field crops, including groundnut, wheat, pulses, vegetables, cotton, soybean, tea, and coffee.',
+          'A sprinkler irrigation system sprays water over crops like rainfall. Water is pumped through pipes to sprinklers, which spread it in a uniform pattern over the field. It suits open fields with closely spaced crops such as groundnut, wheat, pulses and cotton, where drip irrigation isn not practical.',
       },
       {
-        question: 'What is a raingun used for?',
+        question: 'Which is better, sprinkler or drip irrigation?',
         answer:
-          'A raingun delivers wide-area coverage in a single shift, reducing the number of sprinkler moves needed across large commercial farms.',
+          'It depends on your crop and field. Drip irrigation is more water-efficient and suits widely spaced crops, orchards and vegetables. Sprinkler irrigation is better for closely spaced field crops over large, open areas and costs less to set up. Read our full drip vs sprinkler comparison to choose. ',
       },
       {
-        question: 'What is QCPE in HDPE sprinkler pipes?',
+        question: 'How do I choose the right sprinkler for my field?',
         answer:
-          'QCPE stands for Quick Coupling PE pipe, designed for fast, tool-free connection during sprinkler system installation.',
+          'Choose by crop, field size and water pressure. Metal sprinklers suit most field crops, rainguns cover large areas in one position, and pop-up spray heads and rotors suit lawns and landscapes. Quick-coupling HDPE pipes (QCPE) make moving the system between plots easier.',
       },
-      {
-        question: 'Are sprinkler systems suitable for landscaping and turf?',
-        answer:
-          'Yes, our pop-up spray heads and rotors are specifically designed for landscape and turf irrigation, including parks and golf courses.',
-      },
-      {
-        question: 'What is the coverage area of Kothari’s Metal Sprinkler?',
-        answer:
-          'Our Metal Sprinkler provides a coverage diameter of 24 to 26 metres, depending on water pressure.',
-      },
+     
     ],
   },
   'filters-and-injectors': {
